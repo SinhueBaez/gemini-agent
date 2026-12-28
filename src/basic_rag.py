@@ -40,7 +40,7 @@ question = (
     "¿POR cuánto tiempo puedo usar los Harbour PRO "
     "con la cancelación activa encendida?"
 )
-
+ 
 documents = vector_store.similarity_search(question, k = 2)
 
 context = "\n\n".join(
