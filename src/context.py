@@ -52,3 +52,18 @@ print(response.choices[0].message.content)
 if response.usage:
     print("Input tokens:", response.usage.prompt_tokens)
     print("Output tokens:", response.usage.completion_tokens)
+
+history = [{"role": "system", "content": instructions}]
+
+for question in ["My budget is $150.", "What is my budget?"]:
+    history.append({"role": "user", "content": question})
+
+    response = client.chat.completions.create(
+        model=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite"),
+        messages=history,
+        max_completion_tokens=150,
+    )
+
+    answer = response.choices[0].message.content or ""
+    history.append({"role": "assistant", "content": answer})
+    print(answer)
